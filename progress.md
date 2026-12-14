@@ -1,0 +1,82 @@
+# Progress
+
+Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
+
+## 2026-12-14: full deck rebuilt in the simplified direction (D-026)
+
+- Changed: deck/three/deckV2.tsx (14 screens), sequence.tsx (step markers, dashed return, alert colour), DataCenter.tsx/stops.ts (`tierPlain`), Deck3D.tsx (`slides` prop); /deck and share/deck-3d.html now use deckV2. FLOW v4, D-026.
+- Evidence: build passes; all 29 states (14 screens + 15 clicks) inside the safe area, no panel overlap, no overflow, no console errors; every state viewed; standalone file runs offline; UML steps checked against the figure extracted from the PDF (p.23).
+- Published: private artifact "HydroMind – Smart Water Cooling (3D deck)" updated to this version at the owner's request (version 1797257850-0f16).
+- Open: owner may send further Figma exports (current ones are their 1920×1080 originals); presenter window and reduced-motion 3D still not done.
+- **Next:** owner review; presenter window and reduced-motion 3D if wanted.
+
+## 2026-12-14: simplified direction, Section 4 sample (awaiting approval)
+
+- Owner: academic presentation first; keep the 3D room, camera, transitions and navigation, simplify everything else (large text, one idea per screen, simple diagrams).
+- Built a sample only: deck/three/sampleS4.tsx (2 screens: three layers with plain-language jobs; sequence diagram as 5 steps + alert decision), route /sample-s4, share/sample-s4.html. Deck3D takes an optional `slides` prop; new stop flag `tierPlain` (coloured layer slabs, no 3D labels). The 13-slide deck is unchanged.
+- Evidence: build passes; all 4 states inside the safe area, no overlaps, no console errors; standalone file runs offline.
+- **Next:** on approval, rebuild all seven sections in this style and record the decision (D-026).
+
+## 2026-12-14: full 3D deck with deepened content (D-025)
+
+- Changed: new `/deck` route (app/deck), deck/three/Deck3D.tsx (engine: keys, hash `#N.step`, progress), slides3d.tsx (13 slides, 15 clicks), sequence.tsx (p.23 diagram), ui.tsx (panel kit); stops.ts, DataCenter.tsx and panels.tsx tweaked for legibility; public/deck/media/{dashboard,alerts,reports}.webp = owner's originals. FLOW v3.2 details, D-025.
+- Evidence: `npm run build` passes; Playwright (SwiftShader) run of all 28 states (13 slides + 15 clicks): every panel inside the safe area, no panel overlap, no text overflow, no console errors; every state viewed by eye.
+- Not verified: speed on a real GPU/projector; reduced motion in 3D (camera sway, flow, plumes still animate).
+- Published: share/deck-3d.html as a private artifact «HydroMind – Smart Water Cooling (3D deck)» (slug aa9da2cb-02c9-4225-8b92-6830d965129d, version 1797255711-db97), at the owner's request.
+- Open: presenter window not built; references PDF not built; public concept page unchanged (still the 8-stop concept).
+- **Next:** owner review of `/deck`; then presenter window and reduced-motion still frames.
+
+## 2026-12-14: content corrections (D-024)
+
+- Changed: FLOW.md v3.1 (Section 3 name; slide 11 issues as logged; slides 12–13 reflection, lessons, challenges, future); deck/three/stops.ts (section name), panels.tsx (IssueLog on the testing wall), Concept.tsx (testing and final cards). share/concept-3d.html rebuilt. No change to scene, camera or interactions.
+- Evidence: standalone renders stops 4, 7, 8 with no page errors; wording checked against report pp.29, 31–34.
+- Published: the public concept page was updated with these corrections at the owner's request (version 1797252501-f7f1). FLOW still mentions Thermal on slides 01 and 07 (to update when the deck is built in 3D).
+- **Next:** build the deck on the 3D direction, in batches.
+
+## 2026-12-14: 3D data-centre concept
+
+- Changed: deck/three/ (DataCenter scene, panels, stops, textures, Concept overlay), deck/content/servers.ts, app/concept (route /concept), share/concept-src + share/concept-3d.html (standalone, published privately: "HydroMind – 3D data-centre concept"). D-021 (proposed), D-022, D-023.
+- Evidence: build passes; Playwright (SwiftShader) screenshots of all 8 stops, hover and click on a rack (panel opens with Dashboard values); standalone file runs with no page errors.
+- Known: screenshots on the wall are the 864 px report extracts (soft); bloom is off for them. Reduced motion not yet handled in 3D (camera sway, flow, plumes).
+- Open: approval of the 3D direction; FLOW v3 approval; 2× Figma exports.
+- **Next:** on approval, map the 13 FLOW slides onto camera stops and clicks (≤ 2 per slide), add the presenter window, reduced-motion still frames, then build in batches.
+
+## 2026-12-14: FLOW v3, seven required sections
+
+- Changed: FLOW.md rewritten to 13 slides in 7 sections (v2 archived). D-019 proposed. No slide code changed; the Thermal cover stays as is.
+- Open: approval of FLOW v3; cover approval (the owner called Thermal "approved"; confirm the cover itself); 2× Figma exports; official white logo (optional).
+
+**Next:** on approval → update CLAUDE.md + copy.ts, then Phase 4 engine and slides in batches.
+
+## 2026-12-14: Thermal picked; cover refined for approval
+
+- Changed: deck/theme.ts (Thermal tokens), deck/types.ts, deck/kit/fonts.ts, deck/slides/Cover.tsx, temporary route /preview/cover, logo transparency rebuilt (public/deck/brand/uqu-logo.png). share/cover-thermal.html published privately. D-017, D-018.
+- Evidence: build passes; /preview/cover screenshotted at 1920×1080 mid-wave and at full heat, plus a reduced-motion still; no console errors; standalone page tested.
+- Open: owner approval of the cover; official white logo (optional); 2× Figma exports; toolbar side.
+
+**Next:** on approval → Phase 4 engine (Deck, registry, presenter window), then slides in batches.
+
+## 2026-12-14: Phase 3, five live cover directions
+
+- Changed: scaffolded the Next.js app (project now in /home/user/hydromind-deck); built the /covers gallery with 5 directions (covers/*), the Stage and beats engine parts, COVER copy, and the logo crop. Standalone gallery share/covers.html published as a private artifact. D-013 … D-016.
+- Evidence: `npm run build` passes; production server on port 3200; each cover screenshotted at 1920×1080 after its intro, with no console errors; layout fixes made (names wrapping, Thermal grid behind the title, Blueprint spacing). Shared page tested locally (no errors, full-screen view works).
+- Not verified: prefers-reduced-motion still frames (CSS rule present, not screenshotted).
+- Open: owner's pick + changes; official logo SVG (optional); 2× Figma exports of the three screens; toolbar side (Phase 4; proposal: left, for LTR).
+
+**Next:** owner picks a direction → tokens into deck/theme.ts, cover becomes slide 01 → Phase 4 engine.
+
+## 2026-12-14: FLOW.md v2, cut to 8 minutes
+
+- Changed: rewrote FLOW.md to 11 slides, 13 clicks, 7:40 (v1 archived in ~/.Trash/hydromind-deck-flow-v1-32slides-2026-12-14/). Added D-006 … D-011.
+- Applied owner corrections: Total Water Saved = Total Water Consumption shown as an extra observation (D-009); no claim of interactive cooling adjustment on Alerts (D-010).
+- Open: approve FLOW v2; tech stack (D-005); no live demo (D-008); high-resolution Figma exports of Dashboard / Alerts / Reports.
+
+**Next:** owner approves FLOW v2 → scaffold (after stack approval) → Phase 3 identity.
+
+## 2026-12-14: read the report, drafted FLOW.md v1
+
+- Changed: created FLOW.md (32-slide draft + 15-min cut + fact sheet), DECISIONS.md (D-001…D-005), this file. No code, no identity.
+- Evidence: read all 34 pages (text + figure pages 15, 19–23, 26, 28, 30). Embedded prototype screenshots are 864×486 px: too small for 1920×1080.
+- Open: talk length; tech stack (D-005); live-demo method; high-resolution Figma exports; optional slides 09, 14, 30; second statistic for slide 04 (optional).
+
+**Next:** owner reviews FLOW.md → approve or correct → Phase 1 scaffold (after stack approval) → Phase 3 identity.

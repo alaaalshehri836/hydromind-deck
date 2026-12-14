@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# typescript
+*.tsbuildinfo
+
+# generated standalone pages and review screenshots (rebuilt from share/*-src)
+/share/*.html
+/share/*.png
+
+# local agent settings
+.claude/settings.local.json
