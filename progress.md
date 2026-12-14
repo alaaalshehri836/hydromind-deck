@@ -2,6 +2,15 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-14: GitHub + Vercel, preview deployment (awaiting owner review)
+
+- Repo: github.com/alaaalshehri836/hydromind-deck (private), branches `main` (ce8b22f) and `preview` (4a660f3, an empty commit on top: same files). Vercel project `hydromind-deck` (team alaaalshehri836), production branch `main`.
+- The first Vercel build (from `main`) was a Production build: cancelled before it finished. The preview is dpl_EakBAWWZ9y6FTgCWXyfzDsrNDrHB, hydromind-deck-qpcsoelrx-alaaalshehri836.vercel.app (alias hydromind-deck-git-preview-…).
+- Production-only fixes, no visual change: self-hosted Inter and JetBrains Mono (public/fonts, OFL) because nothing loaded them in the app (the container had them installed); "/" redirects to /deck; long cache for fonts.
+- Evidence (Chrome/SwiftShader, 1920×1080): local production build and the live preview both run all 29 states with the keyboard, camera moves on every transition, rack click and Esc work, buttons and routes work, fonts load from /fonts, no failed requests and no console errors from the app (only Vercel's preview toolbar, vercel.live, blocked here). Live vs local screens: mean RMSE 3.9 % (moving 3D background only).
+- Open: Vercel Deployment Protection is on for all *.vercel.app URLs (production too): decide before Production. Real-GPU smoothness not measurable here.
+- **Next:** on the owner's approval, fast-forward `main` to 4a660f3 (same commit as the preview) → Production build; rerun the live checks on the production URL. This entry is not committed yet (a push to `main` deploys Production).
+
 ## 2026-12-14: full deck rebuilt in the simplified direction (D-026)
 
 - Changed: deck/three/deckV2.tsx (14 screens), sequence.tsx (step markers, dashed return, alert colour), DataCenter.tsx/stops.ts (`tierPlain`), Deck3D.tsx (`slides` prop); /deck and share/deck-3d.html now use deckV2. FLOW v4, D-026.
