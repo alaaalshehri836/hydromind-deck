@@ -2,6 +2,14 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-14: Production deployment (approved preview, same commit)
+
+- Owner approved the preview. `main` fast-forwarded ce8b22f → 4a660f3 (the exact preview commit, 0 files differ) and pushed; Production dpl_4oNrvmWNppVy9TrWiTDfYfKUkLvG READY, sha 4a660f3, no visual or animation change.
+- Public URL: https://hydromind-deck.vercel.app (opens without Vercel login, "/" → /deck#1). The team aliases (hydromind-deck-alaaalshehri836…, …-git-main-…) still ask for Vercel login under Deployment Protection.
+- Evidence (Chrome/SwiftShader, 1920×1080, no share link): first screen canvas 1453 ms, title 1474 ms; Inter and JetBrains Mono from /fonts (200); 29 states by keyboard, camera moves on every transition; rack click opens SVR-001, Esc closes; Next/Previous buttons; routes 200, unknown route 404; no failed requests, no console errors. Production vs local screens: mean RMSE 3.4 %, max 7.3 % (moving 3D background only); side-by-side identical.
+- Open: real-GPU smoothness not measurable here; check once on the presentation laptop and projector.
+- **Next:** presenter window and reduced-motion 3D if wanted; any change goes through a preview branch first (a push to `main` deploys Production).
+
 ## 2026-12-14: GitHub + Vercel, preview deployment (awaiting owner review)
 
 - Repo: github.com/alaaalshehri836/hydromind-deck (private), branches `main` (ce8b22f) and `preview` (4a660f3, an empty commit on top: same files). Vercel project `hydromind-deck` (team alaaalshehri836), production branch `main`.
