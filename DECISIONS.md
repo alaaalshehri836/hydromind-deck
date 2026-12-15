@@ -6,6 +6,17 @@ Newest on top, numbered, never deleted: when a decision is replaced, add the new
 
 Types: identity · design · content · structure · flow · tool · rule · rejected
 
+## D-027 · 2026-12-15 · structure, content · all
+**Decision:** the deck is restructured to exactly 7 slides, one per required section in the required order (`deck/three/deck7.tsx`, FLOW v5). Replaces the 14-screen structure of D-026; D-026's visual direction (3D room, camera stops, transitions, kit, orange = simulated only) is kept unchanged.
+1. Times: 0:15 · 1:05 · 1:00 · 1:05 · 1:25 · 1:25 · 1:05 = 7:20 (limit 8:00). Clicks: 0 · 2 · 2 · 1 · 2 · 2 · 2 = 11 (at most 2 per slide, D-011). One camera stop per slide (reused stops: title, problem, requirements, layers, prototype, testing, future).
+2. Slide 4: three layers on arrival; one click replaces them with the full UML sequence diagram (p.23) and a key of the five steps (3 and 4 simulated) and the alert decision. The separate "5 steps" screen is gone.
+3. Slide 5: Figma screenshots kept at full size (1344 × 756, unaltered); features and implementation status in the side panel per screen (in the prototype / simulated / not working / not verified in testing). Export Report is «Not verified in testing», not "not working" (the report only says an export option is shown, TC05 p.28).
+4. Slide 6: states the method on screen (interactive Figma prototype, simulated data; no live backend or physical hardware), 4 passed · 1 failed, why TC03 failed (values differ between screens, e.g. SVR-001, SVR-004; 31.2 °C "Elevated" vs "Normal"), notes on passed tests, issue log I-01…I-05, cause → fix, and the 12,560 L observation (not an issue, D-009).
+5. Slide 3: NFR1–5 with the report's names: Performance, Usability, Reliability, Security, Availability (p.13).
+6. Slide 7: reflection (four phases), four lessons; click: challenges and limitations ("what remains incomplete", red-pink); click: future improvements (FUTURE, dashed) and the closing line.
+7. No presenter window and no reliance on speaker notes: the essential content is on screen.
+**Why / who:** owner: «the instructor requires exactly 7 slides, not 14», approved the outline with adjustments 1–7 on 2026-12-15 («Keep the Figma screenshots as large and readable as possible», «Use "Not verified in testing"», «Do not create a presenter window or depend on speaker notes»).
+
 ## D-026 · 2026-12-14 · design, content, structure · all
 **Decision:** owner approved the simplified academic direction from the Section 4 sample, and the full deck is rebuilt in it (`deckV2.tsx`, FLOW v4). Kept exactly: 3D room, camera stops, transitions, navigation.
 1. One idea per screen; headings 42–48 px, text 19–25 px; simple diagrams instead of long lists; plain academic English. All report facts kept (FR1–7, NFR1–5, all components, 5 TCs, 4 passed · 1 failed, I-01 … I-05, the extra observation, limitations, lessons, future).

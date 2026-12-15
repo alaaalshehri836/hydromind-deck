@@ -2,11 +2,11 @@
 
 HydroMind – Smart Water Cooling: a live presentation in code (`/deck`), Next.js + React + Tailwind + Motion, English, LTR.
 Built with the `presentation-builder` skill. Read `DECISIONS.md` (all of it) and the top entry of `progress.md`
-before changing anything; `FLOW.md` is the slide plan (v4: 7 sections, 14 screens, 15 clicks, 7:40, hard limit 8:00).
+before changing anything; `FLOW.md` is the slide plan (v5: exactly 7 slides, one per section, 11 clicks, 7:20, hard limit 8:00).
 
 ## Run and check
 - `npm run dev` for work; check visuals on the production build: `npm run build && npx next start -p 3200`.
-- Deck `/deck#N.step` (3D, built; `share/deck-3d.html` standalone) · presenter window (not built yet) · identity gallery `/covers`.
+- Deck `/deck#N.step` (3D, built; `share/deck-3d.html` standalone) · no presenter window (owner, D-027) · identity gallery `/covers`.
 - `share/covers.html` is a standalone copy of the gallery; `share/concept-3d.html` (built by `node share/concept-src/build.mjs`) is the 3D concept, `/concept` in the app. Both published as artifacts (the concept page is now shared publicly by the owner).
 
 ## Map
@@ -14,7 +14,7 @@ before changing anything; `FLOW.md` is the slide plan (v4: 7 sections, 14 screen
 - `deck/engine/Stage.tsx` the 1920×1080 stage · `deck/kit/beats.ts` timed beats
 - `deck/content/copy.ts` every word on screen (approved wording only)
 - `public/deck/brand/uqu-logo.png` university logo (cropped from the report, not recoloured)
-- 3D deck: `deck/three/Deck3D.tsx` engine · `deckV2.tsx` the deck in use (14 screens: text, clicks, times, notes) · `slides3d.tsx` previous version, unused · `sampleS4.tsx` approved sample (`/sample-s4`) · `sequence.tsx` · `ui.tsx` panel kit · `DataCenter.tsx` scene · `stops.ts` camera stops · `panels.tsx` tags and info panels
+- 3D deck: `deck/three/Deck3D.tsx` engine · `deck7.tsx` the deck in use (7 slides: text, clicks, times) · `deckV2.tsx` previous 14-screen version, unused · `slides3d.tsx` previous version, unused · `sampleS4.tsx` approved sample (`/sample-s4`) · `sequence.tsx` · `ui.tsx` panel kit · `DataCenter.tsx` scene · `stops.ts` camera stops · `panels.tsx` tags and info panels
 - `public/deck/media/*.webp` the owner's original Figma screens (never edit)
 - Older plan, not used by the 3D deck: `deck/theme.ts`, `registry.ts`, `engine/Deck.tsx`, `slides/`, `media/media.ts`, `content/references.ts`
 

@@ -2,6 +2,14 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-15: deck restructured to exactly 7 slides (D-027), preview for review
+
+- Instructor requires exactly 7 slides. New `deck/three/deck7.tsx` (one slide per required section, 11 clicks, 7:20); /deck and share/deck-src use it. deckV2.tsx kept, unused. No change to the 3D scene, camera stops, transitions, kit or identity.
+- Owner's adjustments applied: full-size Figma screenshots with status in the side panel; Export = "Not verified in testing"; NFR names from p.13 incl. Availability; testing method stated (Figma prototype, simulated data, no backend or hardware); TC03 explained from p.28; challenges and limitations kept, separate from FUTURE; no presenter window.
+- Every number, label and result re-checked against the report text (pp.4–34).
+- Evidence (local production build, Chrome/SwiftShader 1920×1080): all 18 states inside the safe area, no panel overlap, no text overflow, no console errors; keyboard run beginning to end, camera moves on every slide change; rack click (slide 3) and Esc; buttons; routes; fonts from /fonts.
+- **Next:** owner reviews the preview of branch `claude/seven-slides`; on approval, fast-forward `main` to that exact commit (Production). share/deck-3d.html and the private artifact still hold the 14-screen version.
+
 ## 2026-12-14: Production deployment (approved preview, same commit)
 
 - Owner approved the preview. `main` fast-forwarded ce8b22f → 4a660f3 (the exact preview commit, 0 files differ) and pushed; Production dpl_4oNrvmWNppVy9TrWiTDfYfKUkLvG READY, sha 4a660f3, no visual or animation change.

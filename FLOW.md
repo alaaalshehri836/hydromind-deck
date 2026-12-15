@@ -1,4 +1,24 @@
-# Flow — v4 · simplified academic direction (D-026) · 7 sections, 14 screens, 15 clicks, 7:40 (limit 8:00)
+# Flow — v5 · exactly 7 slides, one per required section (D-027) · 11 clicks, 7:20 (limit 8:00)
+
+Built in `deck/three/deck7.tsx` (route `/deck`). Same 3D room, camera moves, transitions, kit and navigation as v4; orange (●) means only **simulated in the prototype**.
+
+| # | Section | On arrival | Click 1 | Click 2 | Time |
+|---|---|---|---|---|---|
+| 1 | Project Title and Team Members | logo, title, team, course, instructor | – | – | 0:15 |
+| 2 | Problem Definition and Project Objectives | problem chain + one line | why it matters (27 billion L, Saudi Arabia) + problem statement | objectives (Monitor, Predict ●, Alert), scope | 1:05 |
+| 3 | Target Users and Key Functional & Non-functional Requirements | 3 user groups + 2 personas | FR1–7 in four groups (FR3–4 ●) | NFR1–5: Performance, Usability, Reliability, Security, Availability | 1:00 |
+| 4 | System Architecture and Key Design Diagrams | three layers + how data moves | full UML sequence diagram (p.23) + 5-step key and alert decision | – | 1:05 |
+| 5 | Prototype Demonstration and Main Features | Dashboard (full-size screenshot) + side panel: what it shows, FRs, implementation status | Alerts | Reports (Export: not verified in testing) | 1:25 |
+| 6 | Testing and Results | method (Figma prototype, simulated data, no backend/hardware) + TC01–05 | results 4 passed · 1 failed, why TC03 failed, notes on passed tests | issue log I-01…I-05, cause → fix, 12,560 L observation | 1:25 |
+| 7 | Reflection, Lessons Learned, and Future Improvements | four phases + four lessons | challenges + limitations (what remains incomplete) | future improvements (FUTURE) + thank you | 1:05 |
+
+Facts: the fact sheet below still applies.
+
+---
+
+## Superseded: v4 (14 screens, D-026)
+
+### v4 · simplified academic direction (D-026) · 7 sections, 14 screens, 15 clicks, 7:40
 
 Built in `deck/three/deckV2.tsx` (route `/deck`). One idea per screen, large text, simple diagrams; same 3D room, camera moves, transitions and navigation.
 Orange (●) means only one thing: **simulated in the prototype** (shown with sample data, not implemented or operational). Alerts, heat and issues use red-pink.
