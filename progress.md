@@ -2,6 +2,12 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-15: UML readability in Production
+
+- Owner approved the preview. `main` fast-forwarded 4f88838 → 0231d20 (the exact preview commit); live at https://hydromind-deck.vercel.app.
+- Evidence (public URL, no login, Chrome/SwiftShader 1920×1080): opens at /deck#1; 18 states by keyboard with camera motion; rack click and Esc; buttons; routes; fonts; no failed requests, no console errors; slide 4's diagram matches the approved preview (RMSE 0.6 %), other screens differ only by the moving 3D background.
+- **Next:** rehearse once on the presenting laptop and projector.
+
 ## 2026-12-15: UML diagram readability (D-028), preview for review
 
 - Slide 4's UML diagram redrawn for reading at a distance (SequenceDiagramClean): no left step markers, more spacing, quieter lifelines, larger labels, cyan / orange / pink hierarchy, alt branches clearly separated. Same lifelines, messages, directions and alt logic (same ROWS data). No other slide changed.
