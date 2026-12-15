@@ -2,6 +2,13 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-15: Dark / Light Mode in Production
+
+- Owner approved the preview. `main` fast-forwarded 0231d20 → 39441cf (the exact preview commit); live at https://hydromind-deck.vercel.app.
+- Evidence (public URL, no login, Chrome/SwiftShader 1920×1080): opens in Dark at /deck#1; switching keeps slide, step and the open rack panel, does not re-animate panels or stop a camera move, Space still navigates after the button, theme remembered after reload; full keyboard run, rack click and Esc, buttons and routes pass in both themes; no failed requests, no console errors; screens match the approved preview.
+- Open: twice, in Light Mode only, one screenshot frame showed the 3D background black in the software renderer (slide 3 locally, slide 2 on the preview); it did not repeat when re-shot and Production showed it correctly. Check Light Mode on the presenting laptop.
+- **Next:** rehearse once in each theme on the presenting laptop and projector.
+
 ## 2026-12-15: Dark / Light Mode toggle (D-029), preview for review
 
 - One deck, two themes: `deck/three/theme.ts` (CSS variables + 3D palette), sun/moon button and `T` key in Deck3D, choice remembered. Dark is the default and unchanged.
