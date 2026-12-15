@@ -1,13 +1,14 @@
 "use client";
 import type { Server } from "../content/servers";
+import { mix } from "./theme";
 
 /* HTML panels that float in the 3D room. Data only from the report; every panel says where it comes from. */
 
 export const UI = {
-  navy: "#050a18", glass: "rgba(8,16,36,0.78)", line: "rgba(110,170,255,0.35)",
-  text: "#eaf2ff", muted: "#8fa3c7", blue: "#3d7bff", cyan: "#2fd3ff",
-  proposed: "#9aa6ff", prototype: "#2fd3ff", simulated: "#ffb020", future: "#9cf0ff",
-  pass: "#2fe39a", fail: "#ff3b5c", warn: "#ff8a3d",
+  navy: "var(--hm-navy)", glass: "var(--hm-glass)", line: "var(--hm-line)",
+  text: "var(--hm-text)", muted: "var(--hm-muted)", blue: "var(--hm-blue)", cyan: "var(--hm-cyan)",
+  proposed: "var(--hm-proposed)", prototype: "var(--hm-cyan)", simulated: "var(--hm-sim)", future: "var(--hm-future)",
+  pass: "var(--hm-pass)", fail: "var(--hm-fail)", warn: "var(--hm-warn)",
   mono: "'JetBrains Mono', ui-monospace, monospace", sans: "Inter, system-ui, sans-serif",
 };
 
@@ -19,7 +20,7 @@ export function Label({ kind }: { kind: "PROPOSED" | "IN PROTOTYPE" | "SIMULATED
 export function Tag({ id, status, showTemp, tempC }: { id: string; status: string; showTemp: boolean; tempC: number }) {
   const c = status === "Elevated" ? UI.warn : UI.cyan;
   return (
-    <div style={{ pointerEvents: "none", display: "flex", alignItems: "center", gap: 6, font: `600 12px ${UI.mono}`, color: UI.text, background: "rgba(3,6,14,0.82)", border: `1px solid ${c}`, borderRadius: 6, padding: "3px 8px", whiteSpace: "nowrap" }}>
+    <div style={{ pointerEvents: "none", display: "flex", alignItems: "center", gap: 6, font: `600 12px ${UI.mono}`, color: UI.text, background: "rgba(var(--hm-bg2), 0.82)", border: `1px solid ${c}`, borderRadius: 6, padding: "3px 8px", whiteSpace: "nowrap" }}>
       <span style={{ width: 7, height: 7, borderRadius: 9, background: c, boxShadow: `0 0 8px ${c}` }} />{id}
       {showTemp && <span style={{ color: c }}>{tempC.toFixed(1)}°C</span>}
     </div>
@@ -30,12 +31,12 @@ export function InfoPanel({ server, source, onClose }: { server: Server; source:
   const hot = server.status === "Elevated";
   const c = hot ? UI.warn : UI.cyan;
   const bar = (v: number, max: number, col: string) => (
-    <div style={{ height: 6, borderRadius: 3, background: "rgba(255,255,255,0.08)", marginTop: 6 }}>
+    <div style={{ height: 6, borderRadius: 3, background: "rgba(var(--hm-ink), 0.08)", marginTop: 6 }}>
       <div style={{ width: `${Math.min(100, (v / max) * 100)}%`, height: "100%", borderRadius: 3, background: col, boxShadow: `0 0 10px ${col}` }} />
     </div>
   );
   return (
-    <div data-interactive style={{ width: 290, font: `400 14px ${UI.sans}`, color: UI.text, background: UI.glass, backdropFilter: "blur(10px)", border: `1px solid ${UI.line}`, borderTop: `3px solid ${c}`, borderRadius: 12, padding: "14px 16px 12px", boxShadow: `0 10px 40px rgba(0,0,0,.5), 0 0 30px ${c}22` }}>
+    <div data-interactive style={{ width: 290, font: `400 14px ${UI.sans}`, color: UI.text, background: UI.glass, backdropFilter: "blur(10px)", border: `1px solid ${UI.line}`, borderTop: `3px solid ${c}`, borderRadius: 12, padding: "14px 16px 12px", boxShadow: `0 10px 40px rgba(var(--hm-shade), calc(.5 * var(--hm-shade-k))), 0 0 30px ${mix(c, 0.133)}` }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ font: `700 18px ${UI.mono}` }}>{server.id}</div>
         <button onClick={onClose} aria-label="Close panel" style={{ all: "unset", cursor: "pointer", color: UI.muted, fontSize: 18, padding: "0 4px" }}>×</button>
@@ -49,9 +50,9 @@ export function InfoPanel({ server, source, onClose }: { server: Server; source:
       {bar(server.waterL, 2500, UI.blue)}
       <div style={{ marginTop: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span style={{ color: UI.muted, fontSize: 12, letterSpacing: 1 }}>COOLING STATUS</span>
-        <span style={{ font: `700 13px ${UI.sans}`, color: hot ? "#1a0a02" : "#02161c", background: c, borderRadius: 999, padding: "2px 10px" }}>{server.status}</span>
+        <span style={{ font: `700 13px ${UI.sans}`, color: hot ? "var(--hm-ontint-warm)" : "var(--hm-ontint-cool)", background: c, borderRadius: 999, padding: "2px 10px" }}>{server.status}</span>
       </div>
-      <div style={{ marginTop: 12, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.08)", color: UI.muted, fontSize: 11 }}>{source}</div>
+      <div style={{ marginTop: 12, paddingTop: 8, borderTop: "1px solid rgba(var(--hm-ink), 0.08)", color: UI.muted, fontSize: 11 }}>{source}</div>
     </div>
   );
 }
@@ -110,7 +111,7 @@ export function TestingWall() {
         {TESTS.map((t) => {
           const c = t.pass ? UI.pass : UI.fail;
           return (
-            <div key={t.id} style={{ flex: 1, border: `1.5px solid ${c}`, borderRadius: 10, padding: "12px 6px", background: t.pass ? "rgba(47,227,154,.06)" : "rgba(255,59,92,.14)", boxShadow: t.pass ? "none" : `0 0 24px ${UI.fail}66` }}>
+            <div key={t.id} style={{ flex: 1, border: `1.5px solid ${c}`, borderRadius: 10, padding: "12px 6px", background: t.pass ? "rgba(47,227,154,.06)" : "color-mix(in srgb, var(--hm-fail) 14.0%, transparent)", boxShadow: t.pass ? "none" : `0 0 24px ${mix(UI.fail, 0.4)}` }}>
               <div style={{ font: `700 18px ${UI.mono}` }}>{t.id}</div>
               <div style={{ color: UI.muted, fontSize: 13 }}>{t.fr} · {t.what}</div>
               <div style={{ font: `800 20px ${UI.sans}`, color: c, marginTop: 6 }}>{t.pass ? "✓ PASS" : "✗ FAIL"}</div>

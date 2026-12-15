@@ -10,6 +10,8 @@ let PLUME: { map: THREE.Texture; shimmer: THREE.Texture } | null = null;
 const plume = () => (PLUME ??= { map: plumeTexture(), shimmer: shimmerTexture() });
 import type { Stop } from "./stops";
 import { InfoPanel, TierLabel, TestingWall, Tag } from "./panels";
+import { SCENE, type Theme } from "./theme";
+type Sc = (typeof SCENE)["dark"];
 
 /* ---------- layout ---------- */
 export const RACK = { w: 0.6, h: 2.15, d: 1.05 };
@@ -36,10 +38,10 @@ export const rackTop = (id: string) => {
 const damp = (a: number, b: number, k: number, dt: number) => THREE.MathUtils.damp(a, b, k, dt);
 
 /* ---------- one rack ---------- */
-function Rack({ def, tex, heatTarget, selected, hovered, sensors, onSelect, onHover, interactive }: {
+function Rack({ def, tex, heatTarget, selected, hovered, sensors, onSelect, onHover, interactive, sc }: {
   def: RackDef; tex: { map: THREE.Texture; emissive: THREE.Texture }; heatTarget: number;
   selected: boolean; hovered: boolean; sensors: boolean; interactive: boolean;
-  onSelect: (id: string) => void; onHover: (id: string | null) => void;
+  onSelect: (id: string) => void; onHover: (id: string | null) => void; sc: Sc;
 }) {
   const face = useRef<THREE.MeshStandardMaterial>(null);
   const sensor = useRef<THREE.MeshStandardMaterial>(null);
@@ -94,7 +96,7 @@ function Rack({ def, tex, heatTarget, selected, hovered, sensors, onSelect, onHo
       {/* heat plume above the rack */}
       <mesh position={[0, RACK.h / 2 + 0.5, RACK.d / 2 - 0.15]} renderOrder={2}>
         <planeGeometry args={[RACK.w * 0.85, 1.0]} />
-        <meshBasicMaterial ref={heat} map={plume().map} alphaMap={shimmer} color={[1.7, 1.7, 1.7]} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} toneMapped={false} fog={false} />
+        <meshBasicMaterial ref={heat} map={plume().map} alphaMap={shimmer} color={sc.plumeColor} transparent opacity={0} depthWrite={false} blending={sc.plumeAdd ? THREE.AdditiveBlending : THREE.NormalBlending} side={THREE.DoubleSide} toneMapped={false} fog={false} />
       </mesh>
       {/* future: a live sensor on every rack */}
       <mesh position={[0, RACK.h / 2 + 0.05, RACK.d / 2 - 0.08]}>
@@ -141,7 +143,7 @@ function Pipes({ flow }: { flow: number }) {
 }
 
 /* ---------- cold air rising from the perforated floor ---------- */
-function ColdAir({ flow }: { flow: number }) {
+function ColdAir({ flow, sc }: { flow: number; sc: Sc }) {
   const N = 380;
   const geo = useMemo(() => {
     const r = rng(7), p = new Float32Array(N * 3);
@@ -157,15 +159,15 @@ function ColdAir({ flow }: { flow: number }) {
   });
   return (
     <points geometry={geo}>
-      <pointsMaterial ref={mat} color="#7fe3ff" size={2.2} sizeAttenuation={false} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <pointsMaterial ref={mat} color={sc.air} size={2.2} sizeAttenuation={false} transparent opacity={0} depthWrite={false} blending={sc.airAdd ? THREE.AdditiveBlending : THREE.NormalBlending} />
     </points>
   );
 }
 
 /* ---------- room shell ---------- */
-function Room({ ceiling }: { ceiling: number }) {
-  const floor = useMemo(() => { const t = floorTexture(); t.repeat.set(14 / 2.4, 24 / 2.4); return t; }, []);
-  const ceil = useMemo(() => { const t = ceilingTexture(); t.repeat.set(14 / 0.6, 24 / 0.6); return t; }, []);
+function Room({ ceiling, sc }: { ceiling: number; sc: Sc }) {
+  const floor = useMemo(() => { const t = floorTexture(sc.light); t.repeat.set(14 / 2.4, 24 / 2.4); return t; }, [sc.light]);
+  const ceil = useMemo(() => { const t = ceilingTexture(sc.light); t.repeat.set(14 / 0.6, 24 / 0.6); return t; }, [sc.light]);
   const ceilMat = useRef<THREE.MeshStandardMaterial>(null);
   const panels = useRef<THREE.Group>(null);
   const level = useRef(ceiling);
@@ -178,11 +180,11 @@ function Room({ ceiling }: { ceiling: number }) {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0.6]}>
         <planeGeometry args={[14, 24]} />
-        <MeshReflectorMaterial map={floor} resolution={512} mirror={0.55} mixStrength={3.2} mixBlur={1} blur={[260, 90]} roughness={0.42} metalness={0.55} depthScale={0} color="#9fb2d6" />
+        <MeshReflectorMaterial map={floor} resolution={512} mirror={sc.mirror} mixStrength={sc.mix} mixBlur={1} blur={[260, 90]} roughness={0.42} metalness={0.55} depthScale={0} color={sc.floor} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, CEIL, 0.6]}>
         <planeGeometry args={[14, 24]} />
-        <meshStandardMaterial ref={ceilMat} map={ceil} transparent color="#c8d4ee" roughness={0.9} />
+        <meshStandardMaterial ref={ceilMat} map={ceil} transparent color={sc.ceiling} roughness={0.9} />
       </mesh>
       <group ref={panels}>
         {[-2.9, 0, 2.9].flatMap((x) => [6.4, 4, 1.6, -0.8, -3.2].map((z) => (
@@ -194,11 +196,11 @@ function Room({ ceiling }: { ceiling: number }) {
       </group>
       {[-6, 6].map((x) => (
         <mesh key={x} position={[x, CEIL / 2, 0.6]} rotation={[0, -Math.sign(x) * Math.PI / 2, 0]}>
-          <planeGeometry args={[24, CEIL]} /><meshStandardMaterial color="#070a12" roughness={0.8} />
+          <planeGeometry args={[24, CEIL]} /><meshStandardMaterial color={sc.wall} roughness={0.8} />
         </mesh>
       ))}
       <mesh position={[0, CEIL / 2, END_WALL]}>
-        <planeGeometry args={[14, CEIL]} /><meshStandardMaterial color="#080b14" roughness={0.7} metalness={0.3} />
+        <planeGeometry args={[14, CEIL]} /><meshStandardMaterial color={sc.endWall} roughness={0.7} metalness={0.3} />
       </mesh>
     </group>
   );
@@ -247,7 +249,7 @@ const TIERS = [
   { y: 4.4, name: "Data layer", items: ["Database", "Simulated Data Source"], sim: ["Simulated Data Source"] },
 ];
 export const TIER_COLORS = ["#2fd3ff", "#5b8cff", "#a07bff"];
-function Tiers({ on, names, plain }: { on: boolean; names: boolean; plain?: boolean }) {
+function Tiers({ on, names, plain, sc }: { on: boolean; names: boolean; plain?: boolean; sc: Sc }) {
   const g = useRef<THREE.Group>(null);
   const lines = useRef<{ material: THREE.LineDashedMaterial }[]>([]);
   useFrame((_, dt) => {
@@ -262,7 +264,7 @@ function Tiers({ on, names, plain }: { on: boolean; names: boolean; plain?: bool
         <group key={t.name} position={[0, t.y, 0]}>
           <mesh>
             <boxGeometry args={[5.4, 0.05, 2.6]} />
-            <meshStandardMaterial color="#0b1a3a" transparent opacity={0.55} emissive={plain ? TIER_COLORS[i] : "#1340a8"} emissiveIntensity={plain ? 0.35 : 0.5} />
+            <meshStandardMaterial color={sc.slab} transparent opacity={sc.slabOpacity} emissive={plain ? TIER_COLORS[i] : "#1340a8"} emissiveIntensity={plain ? 0.35 : 0.5} />
             <Edges color={plain ? TIER_COLORS[i] : "#5fa8ff"} />
           </mesh>
           {on && !names && !plain && <Html position={[0, 0.18, 0]} center distanceFactor={9} zIndexRange={[20, 0]}><TierLabel name={t.name} items={t.items} simulated={t.sim} /></Html>}
@@ -302,10 +304,13 @@ function CameraRig({ stop }: { stop: Stop }) {
 }
 
 /* ---------- the whole scene ---------- */
-export function DataCenter({ stop, selected, onSelect, images }: {
+export function DataCenter({ stop, selected, onSelect, images, theme = "dark" }: {
   stop: Stop; selected: string | null; onSelect: (id: string | null) => void;
-  images: { dashboard: string; alerts: string; reports: string };
+  images: { dashboard: string; alerts: string; reports: string }; theme?: Theme;
 }) {
+  const sc = SCENE[theme];
+  const gl = useThree((s) => s.gl);
+  useEffect(() => { gl.toneMappingExposure = sc.exposure; }, [gl, sc.exposure]);
   const [hovered, setHovered] = useState<string | null>(null);
   const tex = useMemo(() => [0, 1, 2].map((s) => rackTextures(s + 3)), []);
   useEffect(() => () => { document.body.style.cursor = ""; }, []);
@@ -320,23 +325,23 @@ export function DataCenter({ stop, selected, onSelect, images }: {
   const interactive = !stop.tiers && !stop.screen;
   return (
     <>
-      <color attach="background" args={["#03050a"]} />
-      <fog attach="fog" args={["#03050a", 7, 26]} />
-      <ambientLight intensity={0.35} color="#6f86c9" />
-      <hemisphereLight args={["#9fb6ff", "#05070d", 0.5]} />
+      <color attach="background" args={[sc.bg]} />
+      <fog attach="fog" args={[sc.bg, sc.fog[0], sc.fog[1]]} />
+      <ambientLight intensity={sc.ambient[0]} color={sc.ambient[1]} />
+      <hemisphereLight args={sc.hemi} />
       {[6, 1.5, -3].map((z) => <pointLight key={z} position={[0, 3.0, z]} intensity={7} distance={9} color="#d6e4ff" />)}
       {[-1, 1].map((x) => <pointLight key={x} position={[x * 1.2, 0.4, 2]} intensity={2.5} distance={6} color="#2a5cff" />)}
 
-      <Room ceiling={stop.ceiling} />
+      <Room ceiling={stop.ceiling} sc={sc} />
       {RACKS.map((d, i) => (
         <Rack key={d.key} def={d} tex={tex[d.seed]} heatTarget={heatFor(d, i)} sensors={!!stop.sensors}
           selected={!!d.server && d.server.id === selected} hovered={!!d.server && d.server.id === hovered}
-          interactive={interactive} onSelect={(id) => onSelect(id === selected ? null : id)} onHover={setHovered} />
+          interactive={interactive} onSelect={(id) => onSelect(id === selected ? null : id)} onHover={setHovered} sc={sc} />
       ))}
       <Pipes flow={stop.flow} />
-      <ColdAir flow={stop.flow} />
+      <ColdAir flow={stop.flow} sc={sc} />
       <WallScreen mode={stop.screen} images={images} />
-      <Tiers on={!!stop.tiers} names={!!stop.tierNames} plain={!!stop.tierPlain} />
+      <Tiers on={!!stop.tiers} names={!!stop.tierNames} plain={!!stop.tierPlain} sc={sc} />
 
       {/* SVR tags on the five data racks */}
       {stop.labels && SERVERS.map((s) => {

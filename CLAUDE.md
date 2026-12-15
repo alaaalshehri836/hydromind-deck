@@ -14,7 +14,7 @@ before changing anything; `FLOW.md` is the slide plan (v5: exactly 7 slides, one
 - `deck/engine/Stage.tsx` the 1920×1080 stage · `deck/kit/beats.ts` timed beats
 - `deck/content/copy.ts` every word on screen (approved wording only)
 - `public/deck/brand/uqu-logo.png` university logo (cropped from the report, not recoloured)
-- 3D deck: `deck/three/Deck3D.tsx` engine · `deck7.tsx` the deck in use (7 slides: text, clicks, times) · `deckV2.tsx` previous 14-screen version, unused · `slides3d.tsx` previous version, unused · `sampleS4.tsx` approved sample (`/sample-s4`) · `sequence.tsx` · `ui.tsx` panel kit · `DataCenter.tsx` scene · `stops.ts` camera stops · `panels.tsx` tags and info panels
+- 3D deck: `deck/three/Deck3D.tsx` engine · `deck7.tsx` the deck in use (7 slides: text, clicks, times) · `deckV2.tsx` previous 14-screen version, unused · `slides3d.tsx` previous version, unused · `sampleS4.tsx` approved sample (`/sample-s4`) · `sequence.tsx` · `ui.tsx` panel kit · `DataCenter.tsx` scene · `stops.ts` camera stops · `panels.tsx` tags and info panels · `theme.ts` dark/light tokens (`--hm-*`) and 3D scene palette (D-029)
 - `public/deck/media/*.webp` the owner's original Figma screens (never edit)
 - Older plan, not used by the 3D deck: `deck/theme.ts`, `registry.ts`, `engine/Deck.tsx`, `slides/`, `media/media.ts`, `content/references.ts`
 
@@ -25,6 +25,7 @@ before changing anything; `FLOW.md` is the slide plan (v5: exactly 7 slides, one
   "Total Water Saved = Total Water Consumption" is an extra observation, not an issue (D-009). No claim of interactive cooling adjustment on Alerts (D-010).
 - At most 2 clicks per slide (D-011); nothing depends on hover; nothing already visible moves.
 - New visual elements: 4 options (skill `references/components.md`), then wait for the owner's pick.
+- Colours: use the `--hm-*` tokens (theme.ts), never new literals, so both themes stay in step; Dark is the default and must not change.
 - Keep the owner's wording exactly. Record every design, content or structure decision in `DECISIONS.md`.
 
 ## Ask the owner before

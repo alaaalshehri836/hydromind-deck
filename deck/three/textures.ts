@@ -45,21 +45,21 @@ export function rackTextures(seed: number) {
 }
 
 /** Drop ceiling: square tiles with fine joints. */
-export function ceilingTexture() {
+export function ceilingTexture(light = false) {
   const c = canvas(256, 256), x = c.getContext("2d")!;
-  x.fillStyle = "#1a2233"; x.fillRect(0, 0, 256, 256);
-  x.strokeStyle = "#2a3550"; x.lineWidth = 6; x.strokeRect(0, 0, 256, 256);
+  x.fillStyle = light ? "#f1f4f9" : "#1a2233"; x.fillRect(0, 0, 256, 256);
+  x.strokeStyle = light ? "#c9d2df" : "#2a3550"; x.lineWidth = 6; x.strokeRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 /** Raised floor: glossy tiles, every fourth one perforated (cold-air tiles). */
-export function floorTexture() {
+export function floorTexture(light = false) {
   const c = canvas(512, 512), x = c.getContext("2d")!;
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-    x.fillStyle = (i + j) % 2 ? "#1c2740" : "#202c47"; x.fillRect(i * 128, j * 128, 128, 128);
-    if (i === 1 && j === 2) { x.fillStyle = "#0e1526"; for (let a = 10; a < 118; a += 9) for (let b = 10; b < 118; b += 9) x.fillRect(i * 128 + a, j * 128 + b, 4, 4); }
+    x.fillStyle = light ? ((i + j) % 2 ? "#dfe5ee" : "#e7ecf3") : (i + j) % 2 ? "#1c2740" : "#202c47"; x.fillRect(i * 128, j * 128, 128, 128);
+    if (i === 1 && j === 2) { x.fillStyle = light ? "#a9b5c7" : "#0e1526"; for (let a = 10; a < 118; a += 9) for (let b = 10; b < 118; b += 9) x.fillRect(i * 128 + a, j * 128 + b, 4, 4); }
   }
-  x.strokeStyle = "#0b1120"; x.lineWidth = 3;
+  x.strokeStyle = light ? "#b9c4d4" : "#0b1120"; x.lineWidth = 3;
   for (let k = 0; k <= 512; k += 128) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k, 512); x.stroke(); x.beginPath(); x.moveTo(0, k); x.lineTo(512, k); x.stroke(); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }

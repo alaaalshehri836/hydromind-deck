@@ -3,7 +3,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { STOPS, type Stop } from "./stops";
 import { Label, UI } from "./panels";
 import { Kicker, Panel, Reveal, Src } from "./ui";
-import { TIER_COLORS } from "./DataCenter";
+const TIER_UI = ["var(--hm-tier1)", "var(--hm-tier2)", "var(--hm-tier3)"];
 import { SequenceDiagramClean } from "./sequence";
 import type { Slide3D } from "./slides3d";
 
@@ -13,7 +13,7 @@ import type { Slide3D } from "./slides3d";
 const S = (id: string) => STOPS.find((s) => s.id === id)!;
 const TEAM = ["Bayader Alfaifi", "Maathr ALharthi", "Alaa Alshehri", "Rahaf Alharbi", "Ruwaida Alsubhi"];
 const SIM = UI.simulated;          // orange is reserved for "simulated in the prototype"
-const ALERT = "#ff6b8b";           // alerts, heat and issues (never orange)
+const ALERT = "var(--hm-alert)";           // alerts, heat and issues (never orange)
 
 /* ---------- camera stops (unchanged positions from the approved deck; no automatic rack selection) ---------- */
 const aisle = { ...S("title"), heat: "cooled", flow: 1, labels: false } as const;
@@ -38,28 +38,28 @@ const stops = {
 const Big = ({ children, size = 46 }: { children: ReactNode; size?: number }) =>
   <div style={{ font: `800 ${size}px ${UI.sans}`, letterSpacing: -0.8, lineHeight: 1.12, color: UI.text, marginTop: 10 }}>{children}</div>;
 const Lead = ({ children, size = 23, style }: { children: ReactNode; size?: number; style?: CSSProperties }) =>
-  <div style={{ font: `400 ${size}px ${UI.sans}`, lineHeight: 1.4, color: "#c8d6f0", marginTop: 12, ...style }}>{children}</div>;
-const Txt = ({ children, size = 20, color = "#c8d6f0", style }: { children: ReactNode; size?: number; color?: string; style?: CSSProperties }) =>
+  <div style={{ font: `400 ${size}px ${UI.sans}`, lineHeight: 1.4, color: "var(--hm-body)", marginTop: 12, ...style }}>{children}</div>;
+const Txt = ({ children, size = 20, color = "var(--hm-body)", style }: { children: ReactNode; size?: number; color?: string; style?: CSSProperties }) =>
   <div style={{ font: `400 ${size}px ${UI.sans}`, lineHeight: 1.38, color, ...style }}>{children}</div>;
-const Dot = () => <span style={{ display: "inline-block", width: 11, height: 11, borderRadius: 6, background: SIM, marginLeft: 8, verticalAlign: "middle", boxShadow: "0 0 8px rgba(255,176,32,.7)" }} />;
+const Dot = () => <span style={{ display: "inline-block", width: 11, height: 11, borderRadius: 6, background: SIM, marginLeft: 8, verticalAlign: "middle", boxShadow: "0 0 8px color-mix(in srgb, var(--hm-sim) 70%, transparent)" }} />;
 const Chip = ({ children, sim, size = 20 }: { children: ReactNode; sim?: boolean; size?: number }) => (
-  <span style={{ font: `500 ${size}px ${UI.sans}`, color: UI.text, background: "rgba(255,255,255,.06)", border: `1px solid ${sim ? "rgba(255,176,32,.6)" : "rgba(255,255,255,.14)"}`, borderRadius: 10, padding: "6px 14px", whiteSpace: "nowrap" }}>{children}{sim && <Dot />}</span>
+  <span style={{ font: `500 ${size}px ${UI.sans}`, color: UI.text, background: "rgba(var(--hm-ink), .06)", border: `1px solid ${sim ? "color-mix(in srgb, var(--hm-sim) 60%, transparent)" : "rgba(var(--hm-ink), .14)"}`, borderRadius: 10, padding: "6px 14px", whiteSpace: "nowrap" }}>{children}{sim && <Dot />}</span>
 );
 const FR = ({ children }: { children: ReactNode }) =>
-  <span style={{ font: `700 15px ${UI.mono}`, color: "#9fb6e8", border: "1.5px solid #9fb6e8", borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>{children}</span>;
+  <span style={{ font: `700 15px ${UI.mono}`, color: "var(--hm-id)", border: "1.5px solid var(--hm-id)", borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>{children}</span>;
 /** The one explanation of the orange dot, wherever it is used. */
 const SimKey = ({ style }: { style?: CSSProperties }) => (
-  <div style={{ display: "inline-flex", alignItems: "center", gap: 12, border: `1.5px solid ${SIM}`, background: "rgba(255,176,32,.08)", borderRadius: 10, padding: "8px 16px", ...style }}>
-    <span style={{ width: 12, height: 12, borderRadius: 6, background: SIM, boxShadow: "0 0 8px rgba(255,176,32,.7)", flex: "none" }} />
+  <div style={{ display: "inline-flex", alignItems: "center", gap: 12, border: `1.5px solid ${SIM}`, background: "color-mix(in srgb, var(--hm-sim) 8%, transparent)", borderRadius: 10, padding: "8px 16px", ...style }}>
+    <span style={{ width: 12, height: 12, borderRadius: 6, background: SIM, boxShadow: "0 0 8px color-mix(in srgb, var(--hm-sim) 70%, transparent)", flex: "none" }} />
     <span style={{ font: `700 18px ${UI.sans}`, color: SIM, whiteSpace: "nowrap" }}>Simulated in the prototype</span>
-    <span style={{ font: `400 17px ${UI.sans}`, color: "#e8d6b0", whiteSpace: "nowrap" }}>shown with sample data · not implemented or operational</span>
+    <span style={{ font: `400 17px ${UI.sans}`, color: "var(--hm-simtext)", whiteSpace: "nowrap" }}>shown with sample data · not implemented or operational</span>
   </div>
 );
 const Card = ({ children, color = UI.line, w, style }: { children: ReactNode; color?: string; w?: number | string; style?: CSSProperties }) => (
-  <div style={{ width: w, boxSizing: "border-box", background: "rgba(4,9,22,.9)", backdropFilter: "blur(12px)", border: `1px solid ${color}`, borderRadius: 16, padding: "20px 22px", boxShadow: "0 16px 40px rgba(0,0,0,.45)", ...style }}>{children}</div>
+  <div style={{ width: w, boxSizing: "border-box", background: "rgba(var(--hm-bg1), .9)", backdropFilter: "blur(12px)", border: `1px solid ${color}`, borderRadius: 16, padding: "20px 22px", boxShadow: "0 16px 40px rgba(var(--hm-shade), calc(.45 * var(--hm-shade-k)))", ...style }}>{children}</div>
 );
 const Row = ({ color, n, children, style }: { color: string; n: ReactNode; children: ReactNode; style?: CSSProperties }) => (
-  <div style={{ display: "flex", gap: 16, background: "rgba(255,255,255,.035)", borderRadius: 14, padding: "12px 20px 12px 0", borderLeft: `6px solid ${color}`, ...style }}>
+  <div style={{ display: "flex", gap: 16, background: "rgba(var(--hm-ink), .035)", borderRadius: 14, padding: "12px 20px 12px 0", borderLeft: `6px solid ${color}`, ...style }}>
     <div style={{ width: 50, flex: "none", textAlign: "center", font: `800 30px ${UI.sans}`, color, lineHeight: 1.15 }}>{n}</div>
     <div style={{ flex: 1 }}>{children}</div>
   </div>
@@ -99,10 +99,10 @@ const Section = ({ children, color = UI.cyan, style }: { children: ReactNode; co
 const Status = ({ mark, color, head, children }: { mark: ReactNode; color: string; head: string; children: ReactNode }) => (
   <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
     <span style={{ width: 20, flex: "none", font: `800 18px ${UI.sans}`, color, textAlign: "center", lineHeight: 1.35 }}>{mark}</span>
-    <div><span style={{ font: `700 17px ${UI.sans}`, color }}>{head}</span><Txt size={17} color="#dde7f8">{children}</Txt></div>
+    <div><span style={{ font: `700 17px ${UI.sans}`, color }}>{head}</span><Txt size={17} color="var(--hm-body2)">{children}</Txt></div>
   </div>
 );
-const DotMark = () => <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 6, background: SIM, boxShadow: "0 0 8px rgba(255,176,32,.7)" }} />;
+const DotMark = () => <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 6, background: SIM, boxShadow: "0 0 8px color-mix(in srgb, var(--hm-sim) 70%, transparent)" }} />;
 
 /* Seven slides, one per required section (D-027). Every fact is from the project report; page numbers in Src. */
 export const SLIDES_7: Slide3D[] = [
@@ -111,12 +111,12 @@ export const SLIDES_7: Slide3D[] = [
     id: "title", section: 1, title: "Project Title and Team Members", clicks: 0, time: "0:15", stop: stops.title,
     say: "Good morning. We are team HydroMind; our project is a smart water-cooling monitoring system for AI data centres.",
     render: (_s, m) => (
-      <div className="d3-panel" style={{ position: "absolute", left: 80, top: 124, width: 1320, padding: "32px 40px", borderRadius: 24, background: "linear-gradient(90deg, rgba(3,7,18,.9) 0%, rgba(3,7,18,.86) 84%, rgba(3,7,18,0) 100%)", animationDelay: ".2s" }}>
+      <div className="d3-panel" style={{ position: "absolute", left: 80, top: 124, width: 1320, padding: "32px 40px", borderRadius: 24, background: "linear-gradient(90deg, rgba(var(--hm-bg2), .9) 0%, rgba(var(--hm-bg2), .86) 84%, rgba(var(--hm-bg2), 0) 100%)", animationDelay: ".2s" }}>
         <img src={m.logo} alt="Umm Al-Qura University" style={{ height: 96, display: "block" }} />
         <div style={{ marginTop: 56, font: `600 18px ${UI.mono}`, letterSpacing: 4, color: UI.cyan }}>SE1201 · FINAL PROJECT</div>
-        <div style={{ font: `800 132px ${UI.sans}`, letterSpacing: -4, lineHeight: 1, marginTop: 14, textShadow: "0 0 60px rgba(47,211,255,.25)" }}>Hydro<span style={{ color: UI.cyan }}>Mind</span></div>
-        <div style={{ font: `400 34px ${UI.sans}`, color: "#c9d8f5", marginTop: 14 }}>Smart Water Cooling for AI Data Centers</div>
-        <div style={{ height: 2, width: 520, margin: "40px 0 24px", background: `linear-gradient(90deg, #5b8cff, ${UI.cyan})` }} />
+        <div style={{ font: `800 132px ${UI.sans}`, letterSpacing: -4, lineHeight: 1, marginTop: 14, textShadow: "0 0 60px color-mix(in srgb, var(--hm-cyan) 25%, transparent)" }}>Hydro<span style={{ color: UI.cyan }}>Mind</span></div>
+        <div style={{ font: `400 34px ${UI.sans}`, color: "var(--hm-sub)", marginTop: 14 }}>Smart Water Cooling for AI Data Centers</div>
+        <div style={{ height: 2, width: 520, margin: "40px 0 24px", background: `linear-gradient(90deg, var(--hm-blue2), ${UI.cyan})` }} />
         <div style={{ font: `500 24px ${UI.sans}`, color: UI.text, display: "flex", gap: 26, flexWrap: "wrap" }}>{TEAM.map((n) => <span key={n} style={{ whiteSpace: "nowrap" }}>{n}</span>)}</div>
         <div style={{ font: `400 20px ${UI.sans}`, color: UI.muted, marginTop: 14 }}>Software Engineering Fundamentals (SE1201) · Dr. Omaima A. Fallatah · Umm Al-Qura University</div>
       </div>
@@ -141,16 +141,16 @@ export const SLIDES_7: Slide3D[] = [
         <Reveal at={1} step={s} style={{ marginTop: 20 }}>
           <Section>Why it matters</Section>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 10 }}>
-            <Card style={{ background: "rgba(255,255,255,.04)", boxShadow: "none", padding: "16px 18px" }}>
+            <Card style={{ background: "rgba(var(--hm-ink), .04)", boxShadow: "none", padding: "16px 18px" }}>
               <div style={{ font: `800 40px ${UI.sans}`, lineHeight: 1 }}>≈ 27 billion L</div>
               <Txt size={18} style={{ marginTop: 8 }}>of freshwater used by Google in 2024 (7.2 billion gallons)</Txt>
             </Card>
-            <Card style={{ background: "rgba(255,255,255,.04)", boxShadow: "none", padding: "16px 18px" }}>
+            <Card style={{ background: "rgba(var(--hm-ink), .04)", boxShadow: "none", padding: "16px 18px" }}>
               <div style={{ font: `800 28px ${UI.sans}`, lineHeight: 1.1 }}>Saudi Arabia</div>
               <Txt size={18} style={{ marginTop: 8 }}>Hot climate and limited water: saving water is essential. Extra cooling water also raises costs.</Txt>
             </Card>
           </div>
-          <div style={{ marginTop: 16, padding: "12px 18px", borderLeft: `4px solid ${ALERT}`, background: "rgba(255,107,139,.08)", borderRadius: 8 }}>
+          <div style={{ marginTop: 16, padding: "12px 18px", borderLeft: `4px solid ${ALERT}`, background: "color-mix(in srgb, var(--hm-alert) 8%, transparent)", borderRadius: 8 }}>
             <Kicker color={ALERT}>Problem statement</Kicker>
             <Txt size={19} color={UI.text} style={{ marginTop: 6 }}>“The main problem is the lack of an effective software solution to monitor cooling water consumption, identify excessive usage, and optimize cooling operations based on actual needs.”</Txt>
           </div>
@@ -188,13 +188,13 @@ export const SLIDES_7: Slide3D[] = [
         <Big size={36}>Who will use HydroMind?</Big>
         <div style={{ display: "grid", gap: 10, marginTop: 16 }}>
           <Row color={UI.cyan} n="1"><Head sub="Primary">Operations engineers & cooling technicians</Head><Txt size={18} style={{ marginTop: 4 }}>Watch temperatures and water use, spot unusual usage, respond to alerts</Txt></Row>
-          <Row color="#5b8cff" n="2"><Head sub="Secondary">Data-centre & facility managers</Head><Txt size={18} style={{ marginTop: 4 }}>Review water-use reports to manage costs and cooling efficiency</Txt></Row>
-          <Row color="#a07bff" n="3"><Head sub="Supporting">Sustainability officers</Head><Txt size={18} style={{ marginTop: 4 }}>Track water-saving efforts and sustainability goals</Txt></Row>
+          <Row color="var(--hm-blue2)" n="2"><Head sub="Secondary">Data-centre & facility managers</Head><Txt size={18} style={{ marginTop: 4 }}>Review water-use reports to manage costs and cooling efficiency</Txt></Row>
+          <Row color="var(--hm-violet)" n="3"><Head sub="Supporting">Sustainability officers</Head><Txt size={18} style={{ marginTop: 4 }}>Track water-saving efforts and sustainability goals</Txt></Row>
         </div>
         <Section style={{ marginTop: 20 }}>User personas</Section>
         <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
           {[["Nora, 28", "Operations Engineer", "A real-time dashboard and automatic alerts on abnormal water use"], ["Khaled, 35", "Facility Manager", "Water-use reports, historical usage data and AI predictions of cooling needs"]].map(([n, r, need]) => (
-            <div key={n} style={{ background: "rgba(255,255,255,.04)", borderRadius: 12, padding: "12px 16px" }}>
+            <div key={n} style={{ background: "rgba(var(--hm-ink), .04)", borderRadius: 12, padding: "12px 16px" }}>
               <div style={{ font: `800 21px ${UI.sans}` }}>{n} <span style={{ font: `500 17px ${UI.sans}`, color: UI.cyan, marginLeft: 6 }}>{r}</span></div>
               <Txt size={17} style={{ marginTop: 4 }}><b style={{ color: UI.text }}>Needs:</b> {need}</Txt>
             </div>
@@ -210,14 +210,14 @@ export const SLIDES_7: Slide3D[] = [
               ["Monitor", UI.cyan, [["FR1", "Show each server's temperature in real time"], ["FR2", "Show water use per server and per AI task in real time"]]],
               ["Predict & adjust", SIM, [["FR3", "Predict each server's cooling needs from workload and outside temperature", 1], ["FR4", "Adjust the cooling level to the predicted needs", 1]]],
               ["Alert", ALERT, [["FR5", "Alert engineers when water use passes a set threshold"], ["FR6", "Alert engineers when an unusual usage pattern is found"]]],
-              ["Report", "#a07bff", [["FR7", "Generate water-use reports per server and per AI task"]]],
+              ["Report", "var(--hm-violet)", [["FR7", "Generate water-use reports per server and per AI task"]]],
             ] as [string, string, [string, string, number?][]][]).map(([g, c, rows]) => (
-              <div key={g} style={{ display: "flex", gap: 14, background: "rgba(255,255,255,.035)", borderRadius: 12, padding: "8px 16px", borderLeft: `6px solid ${c}` }}>
+              <div key={g} style={{ display: "flex", gap: 14, background: "rgba(var(--hm-ink), .035)", borderRadius: 12, padding: "8px 16px", borderLeft: `6px solid ${c}` }}>
                 <div style={{ width: 150, flex: "none", font: `700 19px ${UI.sans}`, color: c, lineHeight: 1.5 }}>{g}</div>
                 <div style={{ flex: 1 }}>
                   {rows.map(([id, t, sim]) => (
                     <div key={id} style={{ display: "flex", gap: 12, alignItems: "baseline", lineHeight: 1.5 }}>
-                      <span style={{ width: 46, flex: "none", font: `700 17px ${UI.mono}`, color: "#9fb6e8" }}>{id}</span>
+                      <span style={{ width: 46, flex: "none", font: `700 17px ${UI.mono}`, color: "var(--hm-id)" }}>{id}</span>
                       <Txt size={19}>{t}{sim && <Dot />}</Txt>
                     </div>
                   ))}
@@ -257,10 +257,10 @@ export const SLIDES_7: Slide3D[] = [
         <Lead size={21}>Each layer has one job, which makes the system easier to maintain and update.</Lead>
         <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
           {LAYERS.map((l, k) => (
-            <Row key={l.name} color={TIER_COLORS[k]} n={k + 1} style={{ padding: "11px 20px 11px 0" }}>
+            <Row key={l.name} color={TIER_UI[k]} n={k + 1} style={{ padding: "11px 20px 11px 0" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
                 <span style={{ font: `700 26px ${UI.sans}`, color: UI.text }}>{l.name}</span>
-                <span style={{ font: `500 20px ${UI.sans}`, color: TIER_COLORS[k] }}>{l.job}</span>
+                <span style={{ font: `500 20px ${UI.sans}`, color: TIER_UI[k] }}>{l.job}</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 10 }}>
                 {l.chips.map(([c, sim]) => <Chip key={c} sim={!!sim} size={19}>{c}</Chip>)}
@@ -271,9 +271,9 @@ export const SLIDES_7: Slide3D[] = [
         </div>
         <Section style={{ marginTop: 16 }}>How data moves</Section>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 6, marginTop: 8, font: `600 21px ${UI.sans}` }}>
-          <span style={{ color: TIER_COLORS[2] }}>Readings stored</span><span style={{ color: UI.muted, margin: "0 12px" }}>→</span>
-          <span style={{ color: TIER_COLORS[1] }}>Processed and analysed</span><span style={{ color: UI.muted, margin: "0 12px" }}>→</span>
-          <span style={{ color: TIER_COLORS[0] }}>Shown to authorised users</span>
+          <span style={{ color: TIER_UI[2] }}>Readings stored</span><span style={{ color: UI.muted, margin: "0 12px" }}>→</span>
+          <span style={{ color: TIER_UI[1] }}>Processed and analysed</span><span style={{ color: UI.muted, margin: "0 12px" }}>→</span>
+          <span style={{ color: TIER_UI[0] }}>Shown to authorised users</span>
         </div>
         <Between style={{ marginTop: 14 }}><SimKey /><Src>Report pp.18–19, 24</Src></Between>
       </Panel>
@@ -283,11 +283,11 @@ export const SLIDES_7: Slide3D[] = [
         <Big size={30}>One dashboard visit, across seven components</Big>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {STEP_KEY.map((k) => (
-            <span key={k.n} style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "rgba(255,255,255,.05)", border: `1px solid ${k.sim ? "rgba(255,176,32,.6)" : "rgba(255,255,255,.14)"}`, borderRadius: 10, padding: "4px 12px 4px 5px" }}>
-              <span style={{ width: 24, height: 24, borderRadius: 12, background: k.sim ? SIM : UI.cyan, color: "#04101f", display: "grid", placeItems: "center", font: `800 15px ${UI.sans}` }}>{k.n}</span>{k.t}{k.sim && <Dot />}
+            <span key={k.n} style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "rgba(var(--hm-ink), .05)", border: `1px solid ${k.sim ? "color-mix(in srgb, var(--hm-sim) 60%, transparent)" : "rgba(var(--hm-ink), .14)"}`, borderRadius: 10, padding: "4px 12px 4px 5px" }}>
+              <span style={{ width: 24, height: 24, borderRadius: 12, background: k.sim ? SIM : UI.cyan, color: "var(--hm-ontint)", display: "grid", placeItems: "center", font: `800 15px ${UI.sans}` }}>{k.n}</span>{k.t}{k.sim && <Dot />}
             </span>
           ))}
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "rgba(255,107,139,.08)", border: "1px solid rgba(255,107,139,.6)", borderRadius: 10, padding: "4px 12px" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "color-mix(in srgb, var(--hm-alert) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--hm-alert) 60%, transparent)", borderRadius: 10, padding: "4px 12px" }}>
             <span style={{ color: ALERT }}>Then:</span> excessive or unusual → alert · normal → no alert
           </span>
         </div>
@@ -335,8 +335,8 @@ export const SLIDES_7: Slide3D[] = [
       const sc = screens[Math.min(s, 2)];
       return (<>
         <div key={sc.name} className="d3-panel" style={{ position: "absolute", left: 80, top: 140, width: 1344, animationDelay: s === 0 ? "1.1s" : "0s" }}>
-          <img src={sc.src} alt={`HydroMind ${sc.name} screen, Figma prototype`} style={{ width: 1344, height: 756, display: "block", borderRadius: 10, boxShadow: `0 0 0 1px ${UI.line}, 0 24px 70px rgba(0,0,0,.6), 0 0 80px rgba(47,211,255,.18)` }} />
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, font: `400 17px ${UI.sans}`, color: UI.muted }}>
+          <img src={sc.src} alt={`HydroMind ${sc.name} screen, Figma prototype`} style={{ width: 1344, height: 756, display: "block", borderRadius: 10, boxShadow: `0 0 0 1px ${UI.line}, 0 24px 70px rgba(var(--hm-shade), calc(.6 * var(--hm-shade-k))), 0 0 80px color-mix(in srgb, var(--hm-cyan) 18%, transparent)` }} />
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, font: `400 17px ${UI.sans}`, color: UI.muted, background: "var(--hm-caption-bg)", boxShadow: "0 0 0 8px var(--hm-caption-bg)", borderRadius: 6 }}>
             <span>Actual Figma screen, unaltered · {sc.fig} · simulated data, no backend</span>
             <span>{["Dashboard", "Alerts", "Reports"].map((n) => <b key={n} style={{ marginLeft: 20, color: n === sc.name ? UI.cyan : UI.muted }}>{n}</b>)}</span>
           </div>
@@ -348,7 +348,7 @@ export const SLIDES_7: Slide3D[] = [
           <Section style={{ marginTop: 16 }}>What it shows</Section>
           {sc.items.map((t, i) => (
             <div key={`${sc.name}${i}`} className="d3-in" style={{ marginTop: 10, animationDelay: `${0.15 * i}s`, borderLeft: `3px solid ${UI.line}`, paddingLeft: 12 }}>
-              <Txt size={18} color="#dde7f8">{t}</Txt>
+              <Txt size={18} color="var(--hm-body2)">{t}</Txt>
             </div>
           ))}
           <div style={{ display: "flex", gap: 8, marginTop: 12 }}>{sc.fr.map((f) => <FR key={f}>{f}</FR>)}</div>
@@ -380,7 +380,7 @@ export const SLIDES_7: Slide3D[] = [
         ["I-04", "TC04", "Filters and Acknowledge go to the Dashboard instead of doing their action", "Navigation defect"],
         ["I-05", "TC05", "“Per Server” toggle is not linked and does not change the report view", "Non-functional element"],
       ] as const;
-      const cell: CSSProperties = { padding: "8px 0", borderTop: "1px solid rgba(255,255,255,.08)", font: `400 18px ${UI.sans}`, color: "#d4e0f5", lineHeight: 1.3 };
+      const cell: CSSProperties = { padding: "8px 0", borderTop: "1px solid rgba(var(--hm-ink), .08)", font: `400 18px ${UI.sans}`, color: "var(--hm-head2)", lineHeight: 1.3 };
       return (
         <Panel x={80} y={140} w={1760} style={{ padding: "22px 30px 18px" }}>
           <Between style={{ alignItems: "flex-start" }}>
@@ -400,20 +400,20 @@ export const SLIDES_7: Slide3D[] = [
             {["Test", "Req.", "What we tested", "Actual result", "Status"].map((h) => <div key={h} style={{ font: `700 14px ${UI.sans}`, letterSpacing: 1.5, color: UI.muted, textTransform: "uppercase", paddingBottom: 4 }}>{h}</div>)}
             {tc.map(([id, f, sc, act, pass]) => (<Fragment key={id}>
               <div style={{ ...cell, font: `700 18px ${UI.mono}`, color: pass || s < 1 ? UI.text : UI.fail }}>{id}</div>
-              <div style={{ ...cell, font: `600 16px ${UI.mono}`, color: "#9fb6e8" }}>{f}</div>
+              <div style={{ ...cell, font: `600 16px ${UI.mono}`, color: "var(--hm-id)" }}>{f}</div>
               <div style={cell}>{sc}</div>
               <div style={cell}><Reveal at={1} step={s}>{act}</Reveal></div>
-              <div style={cell}><Reveal at={1} step={s}><span style={{ font: `800 18px ${UI.sans}`, color: pass ? UI.pass : UI.fail, ...(pass ? {} : { background: "rgba(255,59,92,.15)", border: `1.5px solid ${UI.fail}`, borderRadius: 6, padding: "2px 8px" }) }}>{pass ? "✓ PASS" : "✗ FAIL"}</span></Reveal></div>
+              <div style={cell}><Reveal at={1} step={s}><span style={{ font: `800 18px ${UI.sans}`, color: pass ? UI.pass : UI.fail, ...(pass ? {} : { background: "color-mix(in srgb, var(--hm-fail) 15%, transparent)", border: `1.5px solid ${UI.fail}`, borderRadius: 6, padding: "2px 8px" }) }}>{pass ? "✓ PASS" : "✗ FAIL"}</span></Reveal></div>
             </Fragment>))}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "640px 1fr", gap: 22, marginTop: 14 }}>
             <Reveal at={1} step={s}>
-              <div style={{ padding: "10px 16px", borderLeft: `4px solid ${UI.fail}`, background: "rgba(255,59,92,.08)", borderRadius: 8 }}>
+              <div style={{ padding: "10px 16px", borderLeft: `4px solid ${UI.fail}`, background: "color-mix(in srgb, var(--hm-fail) 8%, transparent)", borderRadius: 8 }}>
                 <Kicker color={UI.fail}>Why TC03 failed</Kicker>
                 <Txt size={18} color={UI.text} style={{ marginTop: 4 }}>The prediction and adjustment were shown, but the same servers (e.g. SVR-001, SVR-004) show different values on different screens: 31.2 °C is “Elevated” on the Dashboard but “Normal” in Reports.</Txt>
               </div>
-              <div style={{ padding: "10px 16px", borderLeft: "4px solid #9fb6e8", background: "rgba(159,182,232,.06)", borderRadius: 8, marginTop: 12 }}>
-                <Kicker color="#9fb6e8">Notes on passed tests</Kicker>
+              <div style={{ padding: "10px 16px", borderLeft: "4px solid var(--hm-id)", background: "color-mix(in srgb, var(--hm-id) 6%, transparent)", borderRadius: 8, marginTop: 12 }}>
+                <Kicker color="var(--hm-id)">Notes on passed tests</Kicker>
                 <Txt size={16} style={{ marginTop: 4 }}>TC01: only 5 of the 128 active servers listed · TC02: AI-task data only in Reports · TC04: summary counts ≠ table; filters and Acknowledge open the Dashboard · TC05: “Per Server” toggle not interactive; date range shows 2024</Txt>
               </div>
             </Reveal>
@@ -421,9 +421,9 @@ export const SLIDES_7: Slide3D[] = [
               <Kicker color={UI.fail}>Issue log · five issues</Kicker>
               <div style={{ marginTop: 4 }}>
                 {issues.map(([id, t, d, type]) => (
-                  <div key={id} style={{ display: "grid", gridTemplateColumns: "54px 52px 1fr 190px", gap: 12, alignItems: "baseline", padding: "5px 0", borderTop: "1px solid rgba(255,255,255,.08)" }}>
+                  <div key={id} style={{ display: "grid", gridTemplateColumns: "54px 52px 1fr 190px", gap: 12, alignItems: "baseline", padding: "5px 0", borderTop: "1px solid rgba(var(--hm-ink), .08)" }}>
                     <b style={{ font: `700 17px ${UI.mono}`, color: UI.fail }}>{id}</b>
-                    <span style={{ font: `600 15px ${UI.mono}`, color: "#9fb6e8" }}>{t}</span>
+                    <span style={{ font: `600 15px ${UI.mono}`, color: "var(--hm-id)" }}>{t}</span>
                     <Txt size={17} color={UI.text}>{d}</Txt>
                     <span style={{ font: `600 16px ${UI.sans}`, color: ALERT, textAlign: "right" }}>{type}</span>
                   </div>
@@ -450,8 +450,8 @@ export const SLIDES_7: Slide3D[] = [
           {[["Phase 1", "Problem definition"], ["Phase 2", "Requirements"], ["Phase 3", "System design"], ["Phase 4", "Prototype & testing"]].map(([p, n], i) => (
             <Fragment key={p}>
               {i > 0 && <ArrowR c={UI.muted} />}
-              <div style={{ flex: 1, background: "rgba(255,255,255,.04)", borderRadius: 12, padding: "8px 16px", borderTop: `3px solid ${["#5b8cff", "#a07bff", "#7fd0ff", UI.cyan][i]}` }}>
-                <span style={{ font: `700 15px ${UI.mono}`, color: ["#5b8cff", "#a07bff", "#7fd0ff", UI.cyan][i] }}>{p.toUpperCase()}</span>
+              <div style={{ flex: 1, background: "rgba(var(--hm-ink), .04)", borderRadius: 12, padding: "8px 16px", borderTop: `3px solid ${["var(--hm-blue2)", "var(--hm-violet)", "var(--hm-sky)", UI.cyan][i]}` }}>
+                <span style={{ font: `700 15px ${UI.mono}`, color: ["var(--hm-blue2)", "var(--hm-violet)", "var(--hm-sky)", UI.cyan][i] }}>{p.toUpperCase()}</span>
                 <span style={{ font: `700 21px ${UI.sans}`, marginLeft: 12 }}>{n}</span>
               </div>
             </Fragment>
@@ -499,7 +499,7 @@ export const SLIDES_7: Slide3D[] = [
           ))}
           <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${UI.line}`, textAlign: "center" }}>
             <div style={{ font: `800 30px ${UI.sans}` }}>Hydro<span style={{ color: UI.cyan }}>Mind</span>: Measure · Control · Reduce</div>
-            <div style={{ font: `600 22px ${UI.sans}`, color: "#c8d6f0", marginTop: 4 }}>Thank you · Questions?</div>
+            <div style={{ font: `600 22px ${UI.sans}`, color: "var(--hm-body)", marginTop: 4 }}>Thank you · Questions?</div>
           </div>
         </Panel>
       </Reveal>

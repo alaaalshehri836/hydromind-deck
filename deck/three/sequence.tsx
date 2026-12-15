@@ -95,7 +95,7 @@ export function SequenceDiagram({ step, badges = false }: { step: number; badges
    pink = conditional alert flow. No step markers; the slide shows the step overview above it. */
 const CW = 1700, CHEAD = 54, CROW = 31;
 const CX = (i: number) => (i + 0.5) * (CW / LIFE.length);
-const C = { std: "#2fd3ff", ret: "#7fd0ff", sim: UI.simulated, alert: "#ff6b8b", alertText: "#ffb3c4", label: "#e8f1ff" };
+const C = { std: "var(--hm-cyan)", ret: "var(--hm-sky)", sim: UI.simulated, alert: "var(--hm-alert)", alertText: "var(--hm-alert-text)", label: "var(--hm-label)" };
 const ALT_ROWS = [10, 11, 12, 13, 14];          // rows inside the alt frame (guards + alert branches)
 const kind = (i: number, r: Row) => r.k === "guard" || ALT_ROWS.includes(i) ? "alert" : (r.k === "self" && r.sim) || (r.k === "msg" && SIM.includes(r.a)) ? "sim" : "std";
 
@@ -105,7 +105,7 @@ export function SequenceDiagramClean() {
   const H = y(ROWS.length - 1) + 22;
   const left = CX(0) - 92, right = CX(6) + 92;
   const b1Top = y(10) - 22, split = y(13) - 22, b2Bot = y(14) + 14;
-  const halo = { paintOrder: "stroke", stroke: "#050b1a", strokeWidth: 6, strokeLinejoin: "round" } as const;
+  const halo = { paintOrder: "stroke", stroke: "var(--hm-halo)", strokeWidth: 6, strokeLinejoin: "round" } as const;
   return (
     <div style={{ position: "relative", width: CW, height: H }}>
       <svg width={CW} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
@@ -118,19 +118,19 @@ export function SequenceDiagramClean() {
           ))}
         </defs>
         {/* alt frame: two clearly separated branches */}
-        <rect x={left} y={b1Top} width={right - left} height={split - b1Top} fill="rgba(255,107,139,.09)" />
-        <rect x={left} y={split} width={right - left} height={b2Bot - split} fill="rgba(255,107,139,.035)" />
+        <rect x={left} y={b1Top} width={right - left} height={split - b1Top} fill="color-mix(in srgb, var(--hm-alert) 9%, transparent)" />
+        <rect x={left} y={split} width={right - left} height={b2Bot - split} fill="color-mix(in srgb, var(--hm-alert) 3.5%, transparent)" />
         <rect x={left} y={b1Top} width={right - left} height={b2Bot - b1Top} fill="none" stroke={C.alert} strokeWidth={1.6} rx={6} />
         <line x1={left} x2={right} y1={split} y2={split} stroke={C.alert} strokeWidth={1.4} strokeDasharray="8 6" />
         <path d={`M${left},${b1Top + 6} q0,-6 6,-6 h48 v18 l-9,9 h-45 z`} fill={C.alert} />
-        <text x={left + 10} y={b1Top + 19} fill="#1a0610" style={{ font: `800 15px ${UI.mono}` }}>alt</text>
+        <text x={left + 10} y={b1Top + 19} fill="var(--hm-ontint-alert)" style={{ font: `800 15px ${UI.mono}` }}>alt</text>
         {/* lifeline guides: thin and quiet */}
-        {LIFE.map((_, i) => <line key={i} x1={CX(i)} y1={CHEAD} x2={CX(i)} y2={H} stroke={SIM.includes(i) ? "rgba(255,176,32,.32)" : "rgba(160,200,255,.2)"} strokeWidth={1} strokeDasharray="2 7" />)}
+        {LIFE.map((_, i) => <line key={i} x1={CX(i)} y1={CHEAD} x2={CX(i)} y2={H} stroke={SIM.includes(i) ? "color-mix(in srgb, var(--hm-sim) 32%, transparent)" : "rgba(var(--hm-guide), .2)"} strokeWidth={1} strokeDasharray="2 7" />)}
         {ROWS.map((r, i) => {
           const yy = y(i), k = kind(i, r);
           if (r.k === "guard") return (
             <g key={i}>
-              <rect x={left + (r.first ? 64 : 12)} y={yy - 16} width={r.first ? 330 : 230} height={26} rx={13} fill={r.first ? "rgba(255,107,139,.22)" : "rgba(255,107,139,.1)"} stroke={C.alert} strokeWidth={1} />
+              <rect x={left + (r.first ? 64 : 12)} y={yy - 16} width={r.first ? 330 : 230} height={26} rx={13} fill={r.first ? "color-mix(in srgb, var(--hm-alert) 22%, transparent)" : "color-mix(in srgb, var(--hm-alert) 10%, transparent)"} stroke={C.alert} strokeWidth={1} />
               <text x={left + (r.first ? 64 : 12) + 14} y={yy + 2} fill={C.alertText} style={{ font: `700 16px ${UI.sans}` }}>{r.t}</text>
             </g>
           );
@@ -157,8 +157,8 @@ export function SequenceDiagramClean() {
       {LIFE.map((n, i) => {
         const sim = SIM.includes(i);
         return (
-          <div key={n} style={{ position: "absolute", left: CX(i) - 114, top: 0, width: 228, height: CHEAD, display: "grid", placeItems: "center", textAlign: "center", boxSizing: "border-box", font: `700 18px ${UI.sans}`, color: sim ? C.sim : UI.text, background: sim ? "rgba(40,24,4,.95)" : "rgba(6,20,44,.96)", border: `1.5px solid ${sim ? C.sim : "rgba(47,211,255,.75)"}`, borderTop: `4px solid ${sim ? C.sim : C.std}`, borderRadius: 9, boxShadow: sim ? "0 0 16px rgba(255,176,32,.18)" : "0 0 16px rgba(47,211,255,.14)" }}>
-            <span>{n}{sim && <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 5, background: C.sim, marginLeft: 8, verticalAlign: "middle", boxShadow: "0 0 8px rgba(255,176,32,.7)" }} />}</span>
+          <div key={n} style={{ position: "absolute", left: CX(i) - 114, top: 0, width: 228, height: CHEAD, display: "grid", placeItems: "center", textAlign: "center", boxSizing: "border-box", font: `700 18px ${UI.sans}`, color: sim ? C.sim : UI.text, background: sim ? "rgba(var(--hm-bg5), .95)" : "rgba(var(--hm-bg4), .96)", border: `1.5px solid ${sim ? C.sim : "color-mix(in srgb, var(--hm-cyan) 75%, transparent)"}`, borderTop: `4px solid ${sim ? C.sim : C.std}`, borderRadius: 9, boxShadow: sim ? "0 0 16px color-mix(in srgb, var(--hm-sim) 18%, transparent)" : "0 0 16px color-mix(in srgb, var(--hm-cyan) 14.0%, transparent)" }}>
+            <span>{n}{sim && <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 5, background: C.sim, marginLeft: 8, verticalAlign: "middle", boxShadow: "0 0 8px color-mix(in srgb, var(--hm-sim) 70%, transparent)" }} />}</span>
           </div>
         );
       })}

@@ -6,6 +6,15 @@ Newest on top, numbered, never deleted: when a decision is replaced, add the new
 
 Types: identity · design · content · structure · flow · tool · rule · rejected
 
+## D-029 · 2026-12-15 · design, tool · all slides
+**Decision:** one deck, one URL, two themes. Dark stays the default and unchanged; a sun/moon button beside the navigation arrows (and the `T` key) switches to Light Mode instantly; the choice is remembered on the device (localStorage `hydromind-theme`).
+1. Every 2D colour is a CSS variable `--hm-*` defined in `deck/three/theme.ts` (`THEME_CSS`); dark values are exactly the previous colours (accent alphas via `color-mix`, identical in dark). `UI` tokens in `panels.tsx` now point to these variables; colour literals in `deck7.tsx`, `ui.tsx`, `sequence.tsx` (clean diagram), `panels.tsx` and `Deck3D.tsx` were replaced by tokens. No slide, text, layout, timing or animation changed.
+2. Light palette: white glass panels, dark navy text, accents deepened for contrast (not inverted). Orange still means only «simulated in the prototype»; pink = alerts/issues; red/green = fail/pass.
+3. 3D scene (`SCENE` in theme.ts, passed to `DataCenter`): light room (light floor and ceiling tiles, light walls, light fog and background, brighter ambient light), racks unchanged, softer bloom and vignette, heat plumes and cold air drawn with normal blending so they stay visible. Camera, stops and animations untouched.
+4. Switching keeps slide, step and the open rack panel; panels are not re-created or re-animated; a camera move in progress continues.
+5. Light only: a soft backing behind the Figma-screen caption on slide 5 (transparent in dark).
+**Why / who:** owner: «add a Dark / Light Mode toggle… The current dark theme must remain the default and unchanged… one presentation, one URL, two themes».
+
 ## D-028 · 2026-12-15 · design · slide 4 (UML sequence diagram)
 **Decision:** the UML diagram on slide 4 is drawn by a new presentation version, `SequenceDiagramClean` (`sequence.tsx`), built from the same ROWS data: same seven lifelines, messages, directions, order and alt frame. Visual changes only: the numbered markers on the left are removed (the 1–5 step overview above the diagram stays); more space between rows, extra space after each self-message, before, inside and after the alt frame; thinner, fainter lifeline guides; labels 17 px semibold with a dark halo, component names 18 px; colour hierarchy cyan = standard operations, orange = simulated (AI Prediction Model, Cooling Simulation and their messages), pink = conditional alert flow; the alt frame has two tinted branches split by a dashed line, each with its own guard tag. The SIMULATED markers and the disclaimer stay. The older `SequenceDiagram` is unchanged (unused versions still use it).
 **Why / who:** owner: «Improve the visual readability of the existing UML Sequence Diagram slide… Do not remove technical information, invent new interactions, change the UML logic, or redesign other slides.»

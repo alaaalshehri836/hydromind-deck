@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { DataCenter } from "./DataCenter";
+import { THEME_CSS } from "./theme";
 import { STOPS, SECTIONS } from "./stops";
 import { Label, UI } from "./panels";
 
@@ -165,7 +166,7 @@ export default function Concept({ assets, initial = 0 }: { assets: ConceptAssets
           <div style={{ position: "absolute", right: 80, top: 62, font: `600 14px ${UI.mono}`, letterSpacing: 2, color: "#ffb020", border: "1px solid #ffb02088", borderRadius: 999, padding: "6px 14px" }}>CONCEPT PREVIEW · STOP {i + 1} / {STOPS.length}</div>
         </div>
       </div>
-      <style>{`.cc-card{animation:ccIn .7s cubic-bezier(.2,.8,.2,1) both .35s}@keyframes ccIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){.cc-card{animation:none}}`}</style>
+      <style>{THEME_CSS + `.cc-card{animation:ccIn .7s cubic-bezier(.2,.8,.2,1) both .35s}@keyframes ccIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){.cc-card{animation:none}}`}</style>
     </div>
   );
 }

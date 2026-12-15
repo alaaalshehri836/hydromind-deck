@@ -2,6 +2,13 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-15: Dark / Light Mode toggle (D-029), preview for review
+
+- One deck, two themes: `deck/three/theme.ts` (CSS variables + 3D palette), sun/moon button and `T` key in Deck3D, choice remembered. Dark is the default and unchanged.
+- Evidence (local production build, Chrome/SwiftShader 1920×1080): dark screens match Production (panel areas: 0 differing pixels on slides 4, 5, 6; elsewhere only the moving 3D background and the new button); all 18 states in both themes inside the safe area, no overlap, no overflow, no console errors; keyboard run with camera motion, rack click and Esc, buttons and routes pass in both themes; switching keeps slide, step and the open rack panel, does not re-animate panels, does not stop a camera move; Space/Enter still navigate after clicking the button; theme remembered after reload; /concept and /sample-s4 keep the dark tokens.
+- Open: the standalone files (share/*.html) and the private artifact are not rebuilt; light palette is a first proposal (all values in theme.ts).
+- **Next:** owner reviews the preview of branch `claude/theme-toggle`; on approval, fast-forward `main` (Production).
+
 ## 2026-12-15: UML diagram readability (D-028), preview for review
 
 - Slide 4's UML diagram redrawn for reading at a distance (SequenceDiagramClean): no left step markers, more spacing, quieter lifelines, larger labels, cyan / orange / pink hierarchy, alt branches clearly separated. Same lifelines, messages, directions and alt logic (same ROWS data). No other slide changed.
