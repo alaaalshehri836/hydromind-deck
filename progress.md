@@ -8,6 +8,12 @@ Newest entry on top. Keep each entry short: what changed, evidence, open questio
 - Evidence: production build; slide 4 both states inside the safe area, no overlap, no overflow, no console errors; checked by eye.
 - **Next:** owner reviews the preview of branch `claude/uml-readability`; on approval, fast-forward `main` to that commit.
 
+## 2026-12-15: 7-slide deck in Production
+
+- Owner approved the preview. `main` fast-forwarded 4a660f3 → 4f88838 (the exact preview commit); Production dpl_ARv39GFWPQkThUSg6U6PZtRxsVzF READY at https://hydromind-deck.vercel.app.
+- Evidence (public URL, no login, Chrome/SwiftShader 1920×1080): opens at /deck#1, first screen ≈1.5 s, fonts from /fonts, 18 states by keyboard with camera motion, rack click and Esc, buttons, routes, no failed requests, no console errors; screens match the approved preview (mean RMSE 1.8 %, moving 3D background only).
+- **Next:** rehearse once on the presenting laptop and projector (real-GPU smoothness not measurable here).
+
 ## 2026-12-15: deck restructured to exactly 7 slides (D-027), preview for review
 
 - Instructor requires exactly 7 slides. New `deck/three/deck7.tsx` (one slide per required section, 11 clicks, 7:20); /deck and share/deck-src use it. deckV2.tsx kept, unused. No change to the 3D scene, camera stops, transitions, kit or identity.
