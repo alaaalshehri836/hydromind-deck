@@ -2,6 +2,12 @@
 
 Newest entry on top. Keep each entry short: what changed, evidence, open questions, next step.
 
+## 2026-12-15: UML diagram readability (D-028), preview for review
+
+- Slide 4's UML diagram redrawn for reading at a distance (SequenceDiagramClean): no left step markers, more spacing, quieter lifelines, larger labels, cyan / orange / pink hierarchy, alt branches clearly separated. Same lifelines, messages, directions and alt logic (same ROWS data). No other slide changed.
+- Evidence: production build; slide 4 both states inside the safe area, no overlap, no overflow, no console errors; checked by eye.
+- **Next:** owner reviews the preview of branch `claude/uml-readability`; on approval, fast-forward `main` to that commit.
+
 ## 2026-12-15: deck restructured to exactly 7 slides (D-027), preview for review
 
 - Instructor requires exactly 7 slides. New `deck/three/deck7.tsx` (one slide per required section, 11 clicks, 7:20); /deck and share/deck-src use it. deckV2.tsx kept, unused. No change to the 3D scene, camera stops, transitions, kit or identity.

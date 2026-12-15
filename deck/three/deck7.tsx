@@ -4,7 +4,7 @@ import { STOPS, type Stop } from "./stops";
 import { Label, UI } from "./panels";
 import { Kicker, Panel, Reveal, Src } from "./ui";
 import { TIER_COLORS } from "./DataCenter";
-import { SequenceDiagram } from "./sequence";
+import { SequenceDiagramClean } from "./sequence";
 import type { Slide3D } from "./slides3d";
 
 /* HydroMind deck, seven slides (D-027): one slide per required section, in the simplified direction (D-026).
@@ -280,19 +280,19 @@ export const SLIDES_7: Slide3D[] = [
     ) : (
       <Panel key="uml" x={80} y={140} w={1760} delay={0} style={{ padding: "18px 30px 12px" }}>
         <Kicker>Key design diagram · UML sequence diagram</Kicker>
-        <Big size={32}>One dashboard visit, across seven components</Big>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+        <Big size={30}>One dashboard visit, across seven components</Big>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {STEP_KEY.map((k) => (
-            <span key={k.n} style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 18px ${UI.sans}`, color: UI.text, background: "rgba(255,255,255,.05)", border: `1px solid ${k.sim ? "rgba(255,176,32,.6)" : "rgba(255,255,255,.14)"}`, borderRadius: 10, padding: "5px 12px 5px 6px" }}>
-              <span style={{ width: 26, height: 26, borderRadius: 13, background: k.sim ? SIM : UI.cyan, color: "#04101f", display: "grid", placeItems: "center", font: `800 15px ${UI.sans}` }}>{k.n}</span>{k.t}{k.sim && <Dot />}
+            <span key={k.n} style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "rgba(255,255,255,.05)", border: `1px solid ${k.sim ? "rgba(255,176,32,.6)" : "rgba(255,255,255,.14)"}`, borderRadius: 10, padding: "4px 12px 4px 5px" }}>
+              <span style={{ width: 24, height: 24, borderRadius: 12, background: k.sim ? SIM : UI.cyan, color: "#04101f", display: "grid", placeItems: "center", font: `800 15px ${UI.sans}` }}>{k.n}</span>{k.t}{k.sim && <Dot />}
             </span>
           ))}
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 18px ${UI.sans}`, color: UI.text, background: "rgba(255,107,139,.08)", border: "1px solid rgba(255,107,139,.6)", borderRadius: 10, padding: "5px 12px" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: `600 16px ${UI.sans}`, color: UI.text, background: "rgba(255,107,139,.08)", border: "1px solid rgba(255,107,139,.6)", borderRadius: 10, padding: "4px 12px" }}>
             <span style={{ color: ALERT }}>Then:</span> excessive or unusual → alert · normal → no alert
           </span>
         </div>
-        <div style={{ marginLeft: 40, width: 1640, transform: "scale(.88)", transformOrigin: "0 0", height: 590 }}>
-          <SequenceDiagram step={1} badges />
+        <div style={{ marginTop: 12, marginLeft: 34, width: 1632, transform: "scale(.96)", transformOrigin: "0 0", height: 636 }}>
+          <SequenceDiagramClean />
         </div>
         <Between><SimKey /><Src>Redrawn from the report's diagram, p.23 · lifelines and messages unchanged</Src></Between>
       </Panel>

@@ -6,6 +6,10 @@ Newest on top, numbered, never deleted: when a decision is replaced, add the new
 
 Types: identity · design · content · structure · flow · tool · rule · rejected
 
+## D-028 · 2026-12-15 · design · slide 4 (UML sequence diagram)
+**Decision:** the UML diagram on slide 4 is drawn by a new presentation version, `SequenceDiagramClean` (`sequence.tsx`), built from the same ROWS data: same seven lifelines, messages, directions, order and alt frame. Visual changes only: the numbered markers on the left are removed (the 1–5 step overview above the diagram stays); more space between rows, extra space after each self-message, before, inside and after the alt frame; thinner, fainter lifeline guides; labels 17 px semibold with a dark halo, component names 18 px; colour hierarchy cyan = standard operations, orange = simulated (AI Prediction Model, Cooling Simulation and their messages), pink = conditional alert flow; the alt frame has two tinted branches split by a dashed line, each with its own guard tag. The SIMULATED markers and the disclaimer stay. The older `SequenceDiagram` is unchanged (unused versions still use it).
+**Why / who:** owner: «Improve the visual readability of the existing UML Sequence Diagram slide… Do not remove technical information, invent new interactions, change the UML logic, or redesign other slides.»
+
 ## D-027 · 2026-12-15 · structure, content · all
 **Decision:** the deck is restructured to exactly 7 slides, one per required section in the required order (`deck/three/deck7.tsx`, FLOW v5). Replaces the 14-screen structure of D-026; D-026's visual direction (3D room, camera stops, transitions, kit, orange = simulated only) is kept unchanged.
 1. Times: 0:15 · 1:05 · 1:00 · 1:05 · 1:25 · 1:25 · 1:05 = 7:20 (limit 8:00). Clicks: 0 · 2 · 2 · 1 · 2 · 2 · 2 = 11 (at most 2 per slide, D-011). One camera stop per slide (reused stops: title, problem, requirements, layers, prototype, testing, future).
